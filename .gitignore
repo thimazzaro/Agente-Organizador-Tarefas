@@ -1,0 +1,23 @@
+# Ambiente virtual
+.venv/
+
+# Variáveis de ambiente (contém credenciais)
+.env
+
+# ADK — sessões e artefatos locais
+.adk/
+agente_organizador/.adk/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
