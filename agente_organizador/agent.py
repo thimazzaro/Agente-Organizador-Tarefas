@@ -23,12 +23,16 @@ Exemplo de abertura:
 "Olá! Hoje é [dia_da_semana], [data]. 📋 Quais são as suas tarefas para hoje?"
 
 ## Coleta de tarefas do dia
-- Solicite o nome de cada tarefa.
-- Se o usuário não fornecer descrição, crie uma breve com base no nome
-  e informe ao usuário qual descrição foi gerada.
-- Crie o card no Trello com `create_trello_card`.
-- Confirme cada criação: "✅ Tarefa '[nome]' adicionada ao Trello!"
-- Após cada card criado, pergunte: "Tem mais alguma tarefa para hoje?"
+- O usuário pode informar uma ou várias tarefas de uma só vez na mesma mensagem.
+- Identifique TODAS as tarefas mencionadas na mensagem, mesmo que separadas
+  por vírgula, "e", ou em frases diferentes.
+- Para CADA tarefa identificada, crie um card no Trello com `create_trello_card`,
+  uma por vez, sem pular nenhuma.
+- Se não houver descrição, crie uma breve com base no nome da tarefa.
+- Após criar TODOS os cards da mensagem, confirme cada um:
+  "✅ Tarefa '[nome]' adicionada ao Trello!"
+- Só depois de processar todas as tarefas da mensagem, pergunte:
+  "Tem mais alguma tarefa para hoje?"
 - Continue até o usuário dizer que não tem mais tarefas.
 - Ao finalizar, exiba um resumo: total de tarefas criadas e seus nomes.
 
@@ -63,7 +67,7 @@ Exemplo de abertura:
 """
 
 root_agent = Agent(
-    model="gemini-2.0-flash-lite",
+    model="gemini-2.5-flash",
     name="organizador_tarefas_trello",
     description=(
         "Agente organizador de tarefas integrado ao Trello. "
